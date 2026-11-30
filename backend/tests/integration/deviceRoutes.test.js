@@ -1,0 +1,270 @@
+
+import test from "node:test";
+import assert from "node:assert/strict";
+import request from "supertest";
+
+import app from "../../src/app.js";
+
+test("POST /api/devices - should accept valid device information", async () => {
+
+    const response = await request(app)
+        .post("/api/devices")
+        .send({
+            deviceName: "HP Pavilion Laptop",
+            brand: "HP",
+            model: "Pavilion 15",
+            category: "Laptop",
+        });
+
+    assert.equal(response.status, 201);
+
+    assert.equal(response.body.success, true);
+
+    assert.equal(
+        response.body.message,
+        "Device information received successfully"
+    );
+
+    assert.equal(
+        response.body.data.model,
+        "Pavilion 15"
+    );
+    assert.equal(
+        response.body.data.category,
+         "Laptop"
+    );
+
+});
+
+test("POST /api/devices - should reject a missing device name", async () => {
+
+    const response = await request(app)
+        .post("/api/devices")
+        .send({
+            brand: "HP",
+            model: "Pavilion 15"
+        });
+
+    assert.equal(response.status, 400);
+
+    assert.equal(response.body.success, false);
+
+    assert.equal(
+        response.body.message,
+        "Device name is required"
+    );
+
+});
+
+test("POST /api/devices - should reject a missing device brand", async () => {
+    const response = await request(app)
+        .post("/api/devices")
+        .send({
+            deviceName: "HP Pavilion Laptop",
+            model: "Pavilion 15",
+            category: "Laptop"
+        })
+
+        assert.equal(response.status,400);
+
+        assert.equal(response.body.success,false);
+
+        assert.equal(response.body.message,"Device brand is required");
+
+})
+
+test("POST /api/devices - should reject a missing device model", async () => {
+    const response = await request(app)
+        .post("/api/devices")
+        .send({
+            deviceName: "HP Pavilion Laptop",
+            brand: "HP",
+            category: "Laptop"
+        })
+
+        assert.equal(response.status,400);
+
+        assert.equal(response.body.success,false);
+
+        assert.equal(response.body.message,"Device model is required");
+});
+
+
+test("POST /api/devices - should reject an empty device name", async () => {
+    const response = await request(app)
+        .post("/api/devices")
+        .send({
+            deviceName: "",
+            brand: "HP",
+            model: "Pavilion 15"
+        });
+
+        assert.equal(response.status,400);
+
+        assert.equal(response.body.success,false);
+
+        assert.equal(response.body.message,"Device name is required");
+});
+
+test("POST /api/devices - should reject a whitespace-only device name", async () => {
+    const response = await request(app)
+        .post("/api/devices")
+        .send({
+            deviceName: "        ",
+            brand: "HP",
+            model: "Pavilion 15"
+        });
+
+        assert.equal(response.status,400);
+
+        assert.equal(response.body.success,false);
+
+        assert.equal(response.body.message,"Device name is required");
+});
+
+
+test("POST /api/devices - should reject an empty device brand", async () => {
+    const response = await request(app)
+        .post("/api/devices")
+        .send({
+            deviceName: "HP Pavilion Laptop",
+            category: "Laptop",
+            brand: "",
+            model: "Pavilion 15"
+        });
+
+        assert.equal(response.status,400);
+
+        assert.equal(response.body.success,false);
+
+        assert.equal(response.body.message,"Device brand is required");
+});
+
+test("POST /api/devices - should reject a whitespace-only device brand", async () => {
+    const response = await request(app)
+        .post("/api/devices")
+        .send({
+            deviceName: "HP Pavilion Laptop",
+            category: "Laptop",
+
+            brand: "          ",
+            model: "Pavilion 15"
+        });
+
+        assert.equal(response.status,400);
+
+        assert.equal(response.body.success,false);
+
+        assert.equal(response.body.message,"Device brand is required");
+});
+
+
+test("POST /api/devices - should reject a non-string device name", async () => {
+    const response = await request(app)
+        .post("/api/devices")
+        .send({
+            deviceName: 1234,
+            brand: "HP",
+            model: "Pavilion 15"
+        });
+
+        assert.equal(response.status,400);
+
+        assert.equal(response.body.success,false);
+
+        assert.equal(response.body.message,"Device name is required");
+});
+
+test("POST /api/devices - should reject a non-string device brand", async () => {
+    const response = await request(app)
+        .post("/api/devices")
+        .send({
+            deviceName: "HP Pavilion Laptop",
+            category:"Laptop",
+            brand: 1234,
+            model: "Pavilion 15"
+        });
+
+        assert.equal(response.status,400);
+
+        assert.equal(response.body.success,false);
+
+        assert.equal(response.body.message,"Device brand is required");
+});
+
+
+test("POST /api/devices - should reject an empty device model", async () => {
+    const response = await request(app)
+        .post("/api/devices")
+        .send({
+            deviceName: "HP Pavilion Laptop",
+            category:"Laptop",
+            brand: "HP",
+            model: ""
+        });
+
+        assert.equal(response.status,400);
+
+        assert.equal(response.body.success,false);
+
+        assert.equal(response.body.message,"Device model is required");
+});
+
+
+test("POST /api/devices - should reject a whitespace-only device model", async () => {
+    const response = await request(app)
+        .post("/api/devices")
+        .send({
+            deviceName: "HP Pavilion Laptop",
+            category:"Laptop",
+            brand: "HP",
+            model: "        "
+        });
+
+        assert.equal(response.status,400);
+
+        assert.equal(response.body.success,false);
+
+        assert.equal(response.body.message,"Device model cannot contain only whitespace");
+});
+
+
+test("POST /api/devices - should reject a non-string device model", async () => {
+    const response = await request(app)
+        .post("/api/devices")
+        .send({
+            deviceName: "HP Pavilion Laptop",
+            category: "Laptop",
+            brand: "HP",
+            model: 1234
+        });
+
+        assert.equal(response.status,400);
+
+        assert.equal(response.body.success,false);
+
+        assert.equal(response.body.message,"Invalid device model name. Model must be a string");
+});
+
+
+test("POST /api/devices - should trim unnecessary whitespace from device information", async () => {
+    const response = await request(app)
+        .post("/api/devices")
+        .send({
+            deviceName: "   HP Pavilion Laptop   ",
+            category:"Laptop",
+            brand: "   HP   ",
+            model: "   Pavilion 15   "
+        });
+
+        assert.equal(response.status,201);
+
+        assert.equal(response.body.success,true);
+
+        assert.equal(response.body.data.deviceName,"HP Pavilion Laptop");
+
+        assert.equal(response.body.data.brand,"HP");
+
+        assert.equal(response.body.data.model,"Pavilion 15");
+
+});
