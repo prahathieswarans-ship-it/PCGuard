@@ -5,16 +5,21 @@ import { validateCategory } from "../middleware/deviceValidation/validateCategor
 import { validateDeviceName } from "../middleware/deviceValidation/validateDeviceName.js";
 import { validateBrand } from "../middleware/deviceValidation/validateBrand.js";
 import { validateModel } from "../middleware/deviceValidation/validateModel.js";
+import { validateModelNumber } from "../middleware/deviceValidation/validateModelNumber.js";
+import { validateSerialNumber } from "../middleware/deviceValidation/validateSerialNumber.js";
 
 const router = express.Router();
 
 // Device registration route
+
 router.post(
     "/",
     validateDeviceName,
     validateCategory,
     validateBrand,
     validateModel,
+    validateModelNumber,
+    validateSerialNumber,
     registerDevice
 );
 

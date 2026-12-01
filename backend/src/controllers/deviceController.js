@@ -1,3 +1,4 @@
+
 export const registerDevice = (req, res) => {
 
     const {
@@ -13,12 +14,12 @@ export const registerDevice = (req, res) => {
         success: true,
         message: "Device information received successfully",
         data: {
-            deviceName: deviceName.trim(),
+            deviceName,
             category,
-            brand: brand.trim(),
-            model: model.trim(),
-            modelNumber: modelNumber?.trim() || null,
-            serialNumber: serialNumber?.trim() || null
+            brand,
+            model,
+            modelNumber,
+            serialNumber
         }
     });
 };
