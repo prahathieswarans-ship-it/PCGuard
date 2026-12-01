@@ -14,6 +14,8 @@ test("POST /api/devices - should accept valid device information", async () => {
             brand: "HP",
             model: "Pavilion 15",
             category: "Laptop",
+            modelNumber: "15-eg",
+            serialNumber: "SN123456789"
         });
 
     assert.equal(response.status, 201);
@@ -247,24 +249,135 @@ test("POST /api/devices - should reject a non-string device model", async () => 
 });
 
 
+
 test("POST /api/devices - should trim unnecessary whitespace from device information", async () => {
     const response = await request(app)
         .post("/api/devices")
         .send({
             deviceName: "   HP Pavilion Laptop   ",
-            category:"Laptop",
+            category: "Laptop",
             brand: "   HP   ",
-            model: "   Pavilion 15   "
+            model: "   Pavilion 15   ",
+            modelNumber: "   15-eg   ",
+            serialNumber: "   SN123456789   "
         });
 
-        assert.equal(response.status,201);
+    assert.equal(response.status, 201);
 
-        assert.equal(response.body.success,true);
+    assert.equal(response.body.success, true);
 
-        assert.equal(response.body.data.deviceName,"HP Pavilion Laptop");
+    assert.equal(response.body.data.deviceName, "HP Pavilion Laptop");
 
-        assert.equal(response.body.data.brand,"HP");
+    assert.equal(response.body.data.brand, "HP");
 
-        assert.equal(response.body.data.model,"Pavilion 15");
+    assert.equal(response.body.data.model, "Pavilion 15");
 
+    assert.equal(response.body.data.modelNumber, "15-eg");
+
+    assert.equal(response.body.data.serialNumber, "SN123456789");
+});
+
+
+test("POST /api/devices - should reject a missing serial number", async () => {
+
+    const response = await request(app)
+        .post("/api/devices")
+        .send({
+            deviceName: "HP Laptop",
+            category: "Laptop",
+            brand: "HP",
+            model: "Pavilion 15",
+            modelNumber: "15-eg"
+        });
+
+    assert.equal(response.status, 400);
+    assert.equal(response.body.success, false);
+    assert.equal(response.body.message, "Device serial number is required");
+
+});
+
+test("POST /api/devices - should reject a null serial number", async () => {
+
+    const response = await request(app)
+        .post("/api/devices")
+        .send({
+            deviceName: "HP Laptop",
+            category: "Laptop",
+            brand: "HP",
+            model: "Pavilion 15",
+            modelNumber: "15-eg",
+            serialNumber: null
+        });
+
+    assert.equal(response.status, 400);
+    assert.equal(response.body.success, false);
+    assert.equal(
+        response.body.message,
+        "Device serial number is required"
+    );
+});
+
+test("POST /api/devices - should reject an empty serial number", async () => {
+
+    const response = await request(app)
+        .post("/api/devices")
+        .send({
+            deviceName: "HP Laptop",
+            category: "Laptop",
+            brand: "HP",
+            model: "Pavilion 15",
+            modelNumber: "15-eg",
+            serialNumber: ""
+        });
+
+    assert.equal(response.status, 400);
+    assert.equal(response.body.success, false);
+        assert.equal(
+        response.body.message,
+        "Device serial number is required"
+    );
+
+
+});
+
+test("POST /api/devices - should reject a whitespace-only serial number", async () => {
+
+    const response = await request(app)
+        .post("/api/devices")
+        .send({
+            deviceName: "HP Laptop",
+            category: "Laptop",
+            brand: "HP",
+            model: "Pavilion 15",
+            modelNumber: "15-eg",
+            serialNumber: "     "
+        });
+
+    assert.equal(response.status, 400);
+    assert.equal(response.body.success, false);
+    assert.equal(
+        response.body.message,
+        "Device serial number cannot contain only whitespace"
+    );
+});
+test("POST /api/devices - should reject a non-string serial number", async () => {
+
+    const response = await request(app)
+        .post("/api/devices")
+        .send({
+            deviceName: "HP Laptop",
+            category: "Laptop",
+            brand: "HP",
+            model: "Pavilion 15",
+            modelNumber: "15-eg",
+            serialNumber: 123456789
+        });
+
+    assert.equal(response.status, 400);
+    assert.equal(response.body.success, false);
+        assert.equal(response.body.success, false);
+        assert.equal(
+        response.body.message,
+        "Invalid device serial number. Serial number must be a string"
+    );
 });

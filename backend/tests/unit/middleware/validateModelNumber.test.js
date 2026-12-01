@@ -207,7 +207,6 @@ test("Should reject a non-string model number",() => {
     assert.equal(responseBody.success, false);
     assert.equal(responseBody.message, "Invalid device model number. Model number must be a string");
 
-
 });
 
 test("Should trim unnecessary whitespace from model number",() => {

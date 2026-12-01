@@ -142,7 +142,7 @@ test("should reject a whitespace-only serial number", () => {
     // Arrange
     const req = {
         body: {
-            serialNumber: "     "
+            serialNumber: "   "
         }
     };
 
@@ -153,14 +153,23 @@ test("should reject a whitespace-only serial number", () => {
     validateSerialNumber(req, res, next);
 
     // Assert
+    // 1. Check the HTTP status code
     assert.equal(response.statusCode, 400);
+
+    // 2. Check the success property\
     assert.equal(response.body.success, false);
+
+    // 3. Check the error message
     assert.equal(
         response.body.message,
         "Device serial number cannot contain only whitespace"
     );
+
+    // 4. Check whether next() was called
     assert.equal(wasCalled(), false);
+
 });
+
 
 // Test 6: Reject a non-string serial number
 test("should reject a non-string serial number", () => {
@@ -188,6 +197,89 @@ test("should reject a non-string serial number", () => {
     assert.equal(wasCalled(), false);
 });
 
+// Test 6
+test("should reject invalid boolean data type", () => {
+
+    // Arrange
+    const req = {
+        body: {
+            serialNumber: true
+        }
+    };
+
+    const { res, response } = createMockResponse();
+    const { next, wasCalled } = createMockNext();
+
+    // Act
+    validateSerialNumber(req, res, next);
+
+    // Assert
+    assert.equal(response.statusCode, 400);
+    assert.equal(response.body.success, false);
+    assert.equal(
+        response.body.message,
+        "Invalid device serial number. Serial number must be a string"
+    );
+    assert.equal(wasCalled(), false);
+});
+
+
+
+
+test("should reject invalid array data type", () => {
+
+    // Arrange
+    const req = {
+        body: {
+            serialNumber: ["SN123456789"]
+        }
+    };
+
+    const { res, response } = createMockResponse();
+    const { next, wasCalled } = createMockNext();
+
+    // Act
+    validateSerialNumber(req, res, next);
+
+    // Assert
+    assert.equal(response.statusCode, 400);
+    assert.equal(response.body.success, false);
+    assert.equal(
+        response.body.message,
+        "Invalid device serial number. Serial number must be a string"
+    );
+    assert.equal(wasCalled(), false);
+});
+
+
+
+
+test("should reject invalid object data type", () => {
+
+    // Arrange
+    const req = {
+        body: {
+            serialNumber: { serial: "SN123456789" }
+        }
+    };
+
+    const { res, response } = createMockResponse();
+    const { next, wasCalled } = createMockNext();
+
+    // Act
+    validateSerialNumber(req, res, next);
+
+    // Assert
+    assert.equal(response.statusCode, 400);
+    assert.equal(response.body.success, false);
+    assert.equal(
+        response.body.message,
+        "Invalid device serial number. Serial number must be a string"
+    );
+    assert.equal(wasCalled(), false);
+});
+
+
 // Test 7: Trim unnecessary whitespace from serial number
 test("should trim unnecessary whitespace from serial number", () => {
 
@@ -206,4 +298,74 @@ test("should trim unnecessary whitespace from serial number", () => {
     // Assert
     assert.equal(req.body.serialNumber, "SN123456789");
     assert.equal(wasCalled(), true);
+});
+
+test("should preserve internal whitespace in serial number", () => {
+    // Arrange
+    const req = {
+        body: {
+            serialNumber: "  SN 123 456  "
+        }
+    };
+
+    const { next, wasCalled } = createMockNext();
+
+    // Act
+    validateSerialNumber(req, {}, next);
+
+    // Assert
+    assert.equal(req.body.serialNumber, "SN 123 456");
+    assert.equal(wasCalled(), true);
+});
+
+test("should reject tab and newline characters as serial number", () => {
+    // Arrange
+    const req = {
+        body: {
+            serialNumber: "\t\n"
+        }
+    };
+
+    const { res, response } = createMockResponse();
+    const { next, wasCalled } = createMockNext();
+
+    // Act
+    validateSerialNumber(req, res, next);
+
+    // Assert
+    assert.equal(response.statusCode, 400);
+    assert.equal(response.body.success, false);
+    assert.equal(
+        response.body.message,
+        "Device serial number cannot contain only whitespace"
+    );
+    assert.equal(wasCalled(), false);
+
+});
+
+
+
+test("should reject Unicode whitespace characters as serial number", () => {
+    // Arrange
+    const req = {
+        body: {
+            serialNumber: "\u00A0"
+        }
+    };
+
+    const { res, response } = createMockResponse();
+    const { next, wasCalled } = createMockNext();
+
+    // Act
+    validateSerialNumber(req, res, next);
+
+    // Assert
+    assert.equal(response.statusCode, 400);
+    assert.equal(response.body.success, false);
+    assert.equal(
+        response.body.message,
+        "Device serial number cannot contain only whitespace"
+    );
+    assert.equal(wasCalled(), false);
+
 });
