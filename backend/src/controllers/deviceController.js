@@ -1,29 +1,43 @@
 
-export const registerDevice = (req, res) => {
+import Device from "../models/Device.js";
 
-    const {
-        deviceName,
-        category,
-        brand,
-        model,
-        modelNumber,
-        serialNumber
-    } = req.body;
+export const registerDevice = async (req, res) => {
 
-    // Set the initial registration status
-    const status = "pending";
+    try {
 
-    return res.status(201).json({
-        success: true,
-        message: "Device registration submitted successfully. Waiting for admin approval.",
-        data: {
+        const {
             deviceName,
             category,
             brand,
             model,
             modelNumber,
-            serialNumber,
-            status
-        }
-    });
+            serialNumber
+        } = req.body;
+
+        // Save device information in MongoDB
+        const newDevice = await Device.create({
+            deviceName,
+            category,
+            brand,
+            model,
+            modelNumber,
+            serialNumber
+        });
+
+        return res.status(201).json({
+            success: true,
+            message: "Device registration submitted successfully. Waiting for admin approval.",
+            data: newDevice
+        });
+
+    } catch (error) {
+
+        console.error("Device registration failed:", error.message);
+
+        return res.status(500).json({
+            success: false,
+            message: "Failed to register device"
+        });
+
+    }
 };

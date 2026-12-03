@@ -1,9 +1,21 @@
-
+import { before, after } from "node:test";
+import mongoose from "mongoose";
+import connectDB from "../../src/config/database.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import request from "supertest";
 
 import app from "../../src/app.js";
+
+// Connect to the test database before running integration tests
+before(async () => {
+    await connectDB("mongodb://127.0.0.1:27017/pcguard_test");
+});
+
+// Disconnect after all integration tests finish
+after(async () => {
+    await mongoose.disconnect();
+});
 
 test("POST /api/devices - should accept valid device information", async () => {
 
