@@ -24,8 +24,10 @@ test("POST /api/devices - should accept valid device information", async () => {
 
     assert.equal(
         response.body.message,
-        "Device information received successfully"
+        "Device registration submitted successfully. Waiting for admin approval."
     );
+    
+    assert.equal(response.body.data.status, "pending");
 
     assert.equal(
         response.body.data.model,
@@ -37,6 +39,27 @@ test("POST /api/devices - should accept valid device information", async () => {
     );
 
 });
+
+
+test("POST /api/devices - should assign pending status even if student submits approved status", async () => {
+
+    const response = await request(app)
+        .post("/api/devices")
+        .send({
+            deviceName: "HP Pavilion Laptop",
+            category: "Laptop",
+            brand: "HP",
+            model: "Pavilion 15",
+            modelNumber: "15-eg",
+            serialNumber: "SN123456789",
+            status: "approved"
+        });
+
+    assert.equal(response.status, 201);
+    assert.equal(response.body.data.status, "pending");
+
+});
+
 
 test("POST /api/devices - should reject a missing device name", async () => {
 
