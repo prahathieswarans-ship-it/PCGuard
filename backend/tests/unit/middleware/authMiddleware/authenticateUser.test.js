@@ -6,9 +6,8 @@ import assert from "node:assert/strict";
 import jwt from "jsonwebtoken";
 
 import { generateToken } from "../../../../src/services/tokenService.js";
-import {
-    authenticateUser
-} from "../../../../src/middleware/authMiddleware/authenticateUser.js";
+
+import { authenticateUser } from "../../../../src/middleware/authentication/authenticateUser.js";
 
 test("Authentication Middleware", async (t) => {
     const testUser = {

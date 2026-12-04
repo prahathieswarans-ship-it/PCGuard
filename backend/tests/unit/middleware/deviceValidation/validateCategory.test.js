@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { validateCategory } from "../../../../src/middleware/deviceValidation/validateCategory.js";
+import { validateCategory } from "../../../../src/middleware/validation/device/validateCategory.js";
 
 import { DEVICE_CATEGORIES } from "../../../../src/constants/deviceCategories.js";
 

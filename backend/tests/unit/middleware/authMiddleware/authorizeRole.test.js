@@ -1,4 +1,4 @@
-import { authorizeRole } from "../../../../src/middleware/authMiddleware/authorizeRole.js";
+import { authorizeRole } from "../../../../src/middleware/authentication/authorizeRole.js";
 import test from "node:test";
 
 import assert from "node:assert/strict";

@@ -2,8 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { validateDeviceName } from "../../../../src/middleware/deviceValidation/validateDeviceName.js";
-
+import { validateDeviceName } from "../../../../src/middleware/validation/device/validateDeviceName.js";
 test("should accept a valid device name", () => {
 
     // Arrange

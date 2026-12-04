@@ -4,19 +4,19 @@ import { registerUser, loginUser } from "../controllers/authController.js";
 
 import {
     validateRegistrationFields
-} from "../middleware/authValidation/validateRegistrationFields.js";
+} from "../middleware/validation/auth/validateRegistrationFields.js";
 
 import {
     sanitizeRegistrationFields
-} from "../middleware/authValidation/sanitizeRegistrationFields.js";
+} from "../middleware/validation/auth/sanitizeRegistrationFields.js";
 
 import {
     validateLoginFields
-} from "../middleware/authValidation/validateLoginFields.js";
+} from "../middleware/validation/auth/validateLoginFields.js";
 
 import {
     sanitizeLoginFields
-} from "../middleware/authValidation/sanitizeLoginFields.js";
+} from "../middleware/validation/auth/sanitizeLoginFields.js";
 
 const router = express.Router();
 

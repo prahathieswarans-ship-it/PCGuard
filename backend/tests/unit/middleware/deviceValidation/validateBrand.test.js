@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { validateBrand } from "../../../../src/middleware/deviceValidation/validateBrand.js";
+import { validateBrand } from "../../../../src/middleware/validation/device/validateBrand.js";
 
 
 test("should accept a valid device brand", () => {

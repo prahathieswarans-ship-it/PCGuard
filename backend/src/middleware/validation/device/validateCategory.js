@@ -1,5 +1,4 @@
-import { DEVICE_CATEGORIES } from "../../constants/deviceCategories.js";
-
+import { DEVICE_CATEGORIES } from "../../../constants/deviceCategories.js";
 
 export const validateCategory = (req, res, next) => {
 

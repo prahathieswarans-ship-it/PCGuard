@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { validateLoginFields } from "../../../../src/middleware/authMiddleware/validateLoginFields.js";
+import { validateLoginFields } from "../../../../src/middleware/validation/auth/validateLoginFields.js";
 
 // Helper function to create mock Express response objects
 const createResponse = () => {

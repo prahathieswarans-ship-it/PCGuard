@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { validateModel } from "../../../../src/middleware/deviceValidation/validateModel.js";
+import { validateModel } from "../../../../src/middleware/validation/device/validateModel.js";
 
 test("should accept a valid model name", () => {
 
