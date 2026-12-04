@@ -1,7 +1,7 @@
 
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { generateQRCode } from "../../src/services/qrCodeService.js";
+import { generateQRCode } from "../../../src/services/qrCodeService.js";
 
 describe("QR Code Service", () => {
 

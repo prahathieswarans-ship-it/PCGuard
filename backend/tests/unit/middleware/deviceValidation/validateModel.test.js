@@ -2,14 +2,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { validateDeviceName } from "../../../src/middleware/deviceValidation/validateDeviceName.js";
+import { validateModel } from "../../../../src/middleware/deviceValidation/validateModel.js";
 
-test("should accept a valid device name", () => {
+test("should accept a valid model name", () => {
 
     // Arrange
     const req = {
         body: {
-            deviceName: "HP Pavilion Laptop"
+            model: "Pavilion 15"
         }
     };
 
@@ -20,19 +20,19 @@ test("should accept a valid device name", () => {
     };
 
     // Act
-    validateDeviceName(req, {}, next);
+    validateModel(req, {}, next);
 
     // Assert
     assert.equal(nextCalled, true);
 
     assert.equal(
-        req.body.deviceName,
-        "HP Pavilion Laptop"
+        req.body.model,
+        "Pavilion 15"
     );
 });
 
 
-test("should reject the missing device name ", () => {
+test("should reject the missing model name ", () => {
     let nextCalled = false;
     let statusCode;
     let responseBody;
@@ -60,17 +60,17 @@ test("should reject the missing device name ", () => {
     }
 
     // act
-    validateDeviceName(req,res,next);
+    validateModel(req,res,next);
 
     // Assert
 
     assert.equal(nextCalled,false);
     assert.equal(statusCode, 400);
     assert.equal(responseBody.success, false);
-    assert.equal(responseBody.message, "Device name is required");
+    assert.equal(responseBody.message, "Device model is required");
 });
 
-test("should reject an empty device name",() => {
+test("should reject an empty model name",() => {
 
 
     let nextCalled = false;
@@ -80,7 +80,7 @@ test("should reject an empty device name",() => {
     // arrange
     const req = {
         body: {
-            deviceName: ""
+            model: ""
         }
     };
 
@@ -102,17 +102,17 @@ test("should reject an empty device name",() => {
     }
 
     // act
-    validateDeviceName(req,res,next);
+    validateModel(req,res,next);
 
     // Assert
 
     assert.equal(nextCalled,false);
     assert.equal(statusCode, 400);
     assert.equal(responseBody.success, false);
-    assert.equal(responseBody.message, "Device name is required");
+    assert.equal(responseBody.message, "Device model is required");
 });
 
-test("should reject a whitespace-only device name", () => {
+test("should reject a whitespace-only model name", () => {
 
     let nextCalled = false;
     let statusCode;
@@ -121,7 +121,7 @@ test("should reject a whitespace-only device name", () => {
     // arrange
     const req = {
         body: {
-            deviceName: "      "
+            model: "      "
         }
     };
 
@@ -143,17 +143,17 @@ test("should reject a whitespace-only device name", () => {
     }
 
     // act
-    validateDeviceName(req,res,next);
+    validateModel(req,res,next);
 
     // Assert
 
     assert.equal(nextCalled,false);
     assert.equal(statusCode, 400);
     assert.equal(responseBody.success, false);
-    assert.equal(responseBody.message, "Device name is required");
+    assert.equal(responseBody.message, "Device model cannot contain only whitespace");
 });
 
-test("should reject a non-string device name",() => {
+test("should reject a non-string model name",() => {
     let nextCalled = false;
     let statusCode;
     let responseBody;
@@ -161,7 +161,7 @@ test("should reject a non-string device name",() => {
     // arrange
     const req = {
         body: {
-            deviceName: 1234
+            model: 1234
         }
     };
 
@@ -183,23 +183,23 @@ test("should reject a non-string device name",() => {
     }
 
     // act
-    validateDeviceName(req,res,next);
+    validateModel(req,res,next);
 
     // Assert
 
     assert.equal(nextCalled,false);
     assert.equal(statusCode, 400);
     assert.equal(responseBody.success, false);
-    assert.equal(responseBody.message, "Device name is required");
+    assert.equal(responseBody.message, "Invalid device model name. Model must be a string");
 });
 
-test("should trim unnecessary whitespace from device name",() => {
+test("should trim unnecessary whitespace from model name",() => {
     let nextCalled = false;
 
     // arrange
     const req = {
         body: {
-            deviceName: "   HP Pavilion Laptop     "
+            model: "   HP Pavilion     "
         }
     };
 
@@ -208,12 +208,12 @@ test("should trim unnecessary whitespace from device name",() => {
     }
 
     // act
-    validateDeviceName(req,{},next);
+    validateModel(req,{},next);
 
     // Assert
     assert.equal(nextCalled,true);
     assert.equal(
-        req.body.deviceName,
-        "HP Pavilion Laptop"
+        req.body.model,
+        "HP Pavilion"
     );
 })

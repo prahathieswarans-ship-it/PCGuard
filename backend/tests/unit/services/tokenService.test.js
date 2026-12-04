@@ -4,7 +4,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import jwt from "jsonwebtoken";
 
-import { generateToken, verifyToken } from "../../src/services/tokenService.js";
+
+import {
+    verifyToken,generateToken
+} from "../../../src/services/tokenService.js";
 
 test("Token Service", async (t) => {
     const testUser = {

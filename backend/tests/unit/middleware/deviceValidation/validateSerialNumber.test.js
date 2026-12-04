@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { validateSerialNumber } from "../../../src/middleware/deviceValidation/validateSerialNumber.js";
+import { validateSerialNumber } from "../../../../src/middleware/deviceValidation/validateSerialNumber.js";
 
 // Reusable mock response
 const createMockResponse = () => {

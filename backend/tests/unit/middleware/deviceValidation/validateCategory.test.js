@@ -1,8 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { validateCategory } from "../../../src/middleware/deviceValidation/validateCategory.js";
-import { DEVICE_CATEGORIES } from "../../../src/constants/deviceCategories.js";
+import { validateCategory } from "../../../../src/middleware/deviceValidation/validateCategory.js";
+
+import { DEVICE_CATEGORIES } from "../../../../src/constants/deviceCategories.js";
 
 test("Should accept a valid device category",() => {
 

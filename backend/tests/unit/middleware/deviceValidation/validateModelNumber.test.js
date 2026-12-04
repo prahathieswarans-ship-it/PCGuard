@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { validateModelNumber } from "../../../src/middleware/deviceValidation/validateModelNumber.js";
+import { validateModelNumber } from "../../../../src/middleware/deviceValidation/validateModelNumber.js";
 
 test("Should accept a valid model number",() => {
     // arrange

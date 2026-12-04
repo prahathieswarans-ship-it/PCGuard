@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import {
     hashPassword,
     verifyPassword
-} from "../../src/services/passwordService.js";
+} from "../../../src/services/passwordService.js";
 
 describe("Password Service", () => {
 
